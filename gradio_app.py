@@ -766,4 +766,6 @@ if __name__ == '__main__':
         torch.cuda.empty_cache()
     demo = build_app()
     app = gr.mount_gradio_app(app, demo, path="/")
+    from spaces import zero
+    zero.startup()
     uvicorn.run(app, host=args.host, port=args.port)
